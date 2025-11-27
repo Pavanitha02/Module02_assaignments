@@ -1,5 +1,3 @@
-const multiply = (a = 1, b = 1) => a * b;
-
-console.log(multiply(3, 4)); 
-console.log(multiply());  
-
+console.log("task 01")
+console.log("task 02")
+console.log("task 03")

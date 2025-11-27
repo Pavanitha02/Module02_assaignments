@@ -1,11 +1,11 @@
-const mergeProfile = (profile, updates) => {
-  return {
-    ...profile,
-    ...updates,
-    address: {
-      ...profile.address,
-      ...updates.address
-    }
-  };
-};
+console.log("Begin");
 
+setTimeout(() => {
+  console.log("Timeout Task");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("Promise Task");
+});
+
+console.log("End");

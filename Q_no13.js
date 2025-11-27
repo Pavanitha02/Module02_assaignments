@@ -1,5 +1,7 @@
-const extractInfo = (people) => {
-  return people.map(({ name, address: { city, street: { name: streetName } } }) => 
-    `${name} lives in ${city} on ${streetName}`
-  );
-};
+const loadingId = setInterval(() => {
+  console.log("Loading...");
+}, 1000); 
+setTimeout(() => {
+  clearInterval(loadingId);    
+  console.log("Loaded successfully!");
+}, 5000); 

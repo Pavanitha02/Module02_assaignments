@@ -1,20 +1,13 @@
-////template literals
+function watchForStop() {
+  setTimeout(() => {
+    document.addEventListener("keydown", function onKey(event) {
+      if (event.key === "s") {
+        clearInterval(intervalId);    
+        console.log("Countdown stopped by user.");
+        document.removeEventListener("keydown", onKey);
+      }
+    });
+  }, 0); 
+}
 
-const username = "Sam";
-const course = "Full Stack Web Development";
-console.log(`Hello, welcome to the course!`);
-
-///shortened syntax
-const name = "Sam";
-const age = 21;
-const student = {
-  name,
-  age,
-  greet() {
-    console.log("Hello");
-  }
-};
-
-////arrow function
-
-const getFullName = (first, last) => `${first} ${last}`;
+watchForStop();
