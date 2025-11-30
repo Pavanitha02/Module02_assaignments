@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Color & Text Update</title>
+    <style>
+        #content-box {
+            width: 300px;
+            height: 150px;
+            padding: 20px;
+            border: 2px solid black;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>DOM Manipulation Assignment</h2>
+
+    <!-- Input for color -->
+    <input type="text" id="color-input" placeholder="Enter color name">
+    <button id="bg-btn">Change Background</button>
+    <br><br>
+
+    <!-- Input for text -->
+    <input type="text" id="text-input" placeholder="Enter new text">
+    <button id="text-btn">Update Text</button>
+
+    <!-- Div box -->
+    <div id="content-box">This is the initial text.</div>
+
+    <script>
+        const colorInput = document.getElementById("color-input");
+        const textInput = document.getElementById("text-input");
+        const contentBox = document.getElementById("content-box");
+
+        const bgButton = document.getElementById("bg-btn");
+        const textButton = document.getElementById("text-btn");
+
+        // 1. Change Background Color
+        bgButton.addEventListener("click", function () {
+            const colorValue = colorInput.value.trim();
+
+            // Try applying the color
+            contentBox.style.backgroundColor = colorValue;
+
+            // Check if browser accepted the color
+            if (contentBox.style.backgroundColor === "") {
+                alert("Invalid color name!");
+            }
+        });
+
+        // 2. Update Text Content
+        textButton.addEventListener("click", function () {
+            const textValue = textInput.value.trim();
+
+            if (textValue === "") {
+                alert("Please enter some text!");
+                return;
+            }
+
+            contentBox.textContent = textValue;
+        });
+
+    </script>
+
+</body>
+</html>
